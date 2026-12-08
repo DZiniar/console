@@ -143,7 +143,7 @@ func tickCmd() tea.Cmd {
 	return tea.Tick(18*time.Millisecond, func(time.Time) tea.Msg { return tickMsg{} })
 }
 
-func (m *Model) advanceStream() (tea.Model, tea.Cmd) {
+func (m Model) advanceStream() (Model, tea.Cmd) {
 	for {
 		st := m.stream
 		if st == nil {
@@ -225,7 +225,7 @@ func (m *Model) finishStream() {
 	m.scroll = 0
 }
 
-func (m *Model) submit() (tea.Model, tea.Cmd) {
+func (m Model) submit() (Model, tea.Cmd) {
 	line := strings.TrimSpace(string(m.input))
 	m.input = nil
 	m.cursor = 0
@@ -253,7 +253,7 @@ func (m *Model) submit() (tea.Model, tea.Cmd) {
 	return m, cmd
 }
 
-func (m *Model) runCommand(line string) (tea.Model, tea.Cmd) {
+func (m Model) runCommand(line string) (Model, tea.Cmd) {
 	fields := strings.Fields(line)
 	command := strings.ToLower(fields[0])
 	argument := strings.TrimSpace(strings.TrimPrefix(line, fields[0]))
