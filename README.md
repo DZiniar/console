@@ -109,6 +109,9 @@ Flags go before the command:
 | `--check` | | | Run diagnostics and exit |
 | `--version` | | | Print the version |
 
+See `.env.example` for reference values. Console reads environment variables;
+it does not load the file automatically.
+
 `console ask` prints the same event stream the console renders and exits
 non-zero if the agent reports an error. `console check` exits non-zero when a
 database, the store or the notes are missing, which makes it a usable smoke

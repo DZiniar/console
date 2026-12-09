@@ -127,7 +127,7 @@ func bestExcerpt(body string, terms []string) string {
 	best, bestScore := "", -1
 	for _, paragraph := range paragraphs {
 		text := collapse(paragraph)
-		if text == "" {
+		if text == "" || strings.HasPrefix(text, "#") {
 			continue
 		}
 		score := 0

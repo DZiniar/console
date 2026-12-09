@@ -34,6 +34,9 @@ func TestLoadAndSearch(t *testing.T) {
 	if !strings.Contains(strings.ToLower(hits[0].Excerpt), "secrets") {
 		t.Fatalf("excerpt = %q", hits[0].Excerpt)
 	}
+	if strings.HasPrefix(hits[0].Excerpt, "#") {
+		t.Fatalf("excerpt should not be a heading: %q", hits[0].Excerpt)
+	}
 
 	hits, err = Search(dir, "orders revenue")
 	if err != nil {
