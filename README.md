@@ -247,4 +247,4 @@ numeric result still returns a text table through `/sql`, just without a chart.
 
 ## License
 
-MIT. Copyright (c) 2025 D. Ziniar.
+MIT. Copyright (c) 2026 D. Ziniar.
